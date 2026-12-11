@@ -13,7 +13,7 @@ Instead of training directly on numeric human ratings, the comparative model lea
 Each image-caption pair is encoded using a pretrained **ViLBERT** model, producing an image embedding and a caption embedding that are concatenated into a unified multimodal vector. Two models are trained on this representation:
 
 - **Regression:** MSE loss on normalized human ratings
-- **Comparative:** Hinge loss on pairwise preference labels `O_ij in {+1, -1}`
+- **Comparative:** Hinge loss or Bradley-Terry loss on pairwise preference labels `O_ij in {+1, -1}`
 
 ---
 
