@@ -1,0 +1,14 @@
+# Preserve exact bytes for result digests across checkouts.
+*.csv -text whitespace=cr-at-eol
+*.npz binary
+*.emb binary
+*.keras binary
+*.png binary
+*.py text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+SHA256SUMS text eol=lf
+# These files are not inputs to the replication archive.
+/legacy export-ignore
+/.idea export-ignore
+/ACKNOWLEDGMENTS.md export-ignore

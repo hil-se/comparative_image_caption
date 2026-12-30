@@ -1,0 +1,7 @@
+dataset,first,second,common_image_ids,common_image_filenames
+Flickr-Expert,train,val,0,0
+Flickr-Expert,train,test,0,0
+Flickr-Expert,val,test,0,0
+VICR,train,val,0,0
+VICR,train,test,0,0
+VICR,val,test,0,0

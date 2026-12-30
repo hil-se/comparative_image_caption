@@ -1,147 +1,76 @@
 # Modeling Image-Caption Rating from Comparative Judgments
 
-## Overview
+This repository contains the controlled ViLBERT and CLIP experiments, the matched same-image evaluation, and aggregate results from the eight-person annotation study. The checks below rebuild the paper's tables from archived results without a GPU, network access, or participant-level records.
 
-This study investigates whether comparative learning can serve as an effective alternative to regression-based learning for image-caption rating.  
+## Reproduce the paper
 
-Instead of training directly on numeric human ratings, the comparative model learns from pairwise judgments indicating which of two image-caption pairs better match each other.
+Use Python 3.12. Run these commands from the repository root.
 
----
-
-## Method
-
-Each image-caption pair is encoded using a pretrained **ViLBERT** model, producing an image embedding and a caption embedding that are concatenated into a unified multimodal vector. Two models are trained on this representation:
-
-- **Regression:** MSE loss on normalized human ratings
-- **Comparative:** Hinge loss or Bradley-Terry loss on pairwise preference labels `O_ij in {+1, -1}`
-
----
-
-
-## Architecture
-
-Both models share the same dual-encoder multimodal architecture.
-
-### Regression Framework
-
-![Regression Framework](docs/regression_framework.png)
-
-### Comparative Learning Framework
-
-![Comparative Framework](docs/comparative_framework.png)
-
----
-
-## Dataset
-
-Experiments are conducted on the **Validated Image Caption Rating (VICR) dataset**:
-
-- 15,646 image-caption pairs  
-- 68,217 human ratings  
-- Ratings from 1 to 5  
-
-Ratings are normalized to [0, 1] for training.  
-An 80/20 train-test split is applied.
-
-Sample data is included in the `data/` directory.
-
----
-
-## Repository Structure
-```text
-comparative_image_caption/
-├── src/                          # RQ1 and RQ2
-│   ├── embeddings/
-│   ├── embeddings_serialize.py
-│   ├── regression.py
-│   ├── compare.py
-│   └── compare_same_image.py
-├── code/                         # RQ3 human evaluation analysis
-│   ├── checkpoint/
-│   ├── comparative_acc.py
-│   ├── comparative_agreement.py
-│   ├── comparative_interrater_agreement.py
-│   ├── compute_averages.py
-│   └── task1_agreement_metrics.py
-├── results/
-│   ├── human_subject/
-│   ├── image-caption_GT_VS_Human_Rating.xlsx
-│   ├── Qualtrics_HumanEval_Results_Timing_vFinal.csv
-│   ├── baseline.csv
-│   ├── compare.csv
-│   ├── compare_same_image.csv
-└── README.md
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+python verify.py --out verified-results
 ```
 
-### Execution Order
+The last command checks file integrity, restores the split counts and sampled comparisons, and writes fresh summaries under `verified-results/`. It does not train models. For optional training, see [Training and provenance](docs/extension_experiments.md). See [Detailed results](docs/extension_results.md) for the numerical checks and limitations.
 
-1. `embeddings_serialize.py` -- generate and serialize multimodal embeddings
-2. `regression.py` -- train/evaluate regression baseline
-3. `compare.py` -- train comparative model with hinge loss (RQ1)
-4. `compare_same_image.py` -- same-image caption preference (RQ2)
+| Paper | Results | Reproduction |
+|---|---|---|
+| §4.1 and Appendix A | [Split counts](results/rq1/split-counts.csv) | [Manifest builder](src/build_split_manifests.py) and [feature checks](scripts/check_features.py) |
+| RQ1, Figure 3 and Tables 2, 8–10 | [Budgets](results/rq1/budgets.csv), [correlations](results/rq1/summaries.csv), [tests](results/rq1/tests.csv) | [Controlled training](src/run_extension_experiments.py) and [RQ1 checks](scripts/check_rq1.py) |
+| RQ2, Tables 3 and 11 | [Seed results](results/rq2/matched-seeds.csv), [accuracy](results/rq2/accuracy.csv), [20 comparisons](results/rq2/holm-tests.csv) | [Matched training](src/fit_matched.py) and [RQ2 checks](scripts/check_rq2.py) |
+| RQ3, Tables 4–5 and 12–14 | [Item counts](results/rq3/item-counts.csv), [agreement](results/rq3/agreement.csv), [time](results/rq3/time.csv), [tests](results/rq3/signed-rank.csv) | [Aggregate checks](scripts/check_rq3.py) |
 
----
-## Reproducing Results
+## RQ1 · When does m = n?
 
-### Step 1: Generate Embeddings (required for all RQs)
-```bash
-python src/embeddings_serialize.py
-```
+One item is one image and one caption. An image with three captions contributes three items. For a training split of **n** items, **m** counts distinct unordered comparisons. The requested multiplier **N** determines `m = max(1, round(N * n))`. At **N = 1, m = n**. The validation split uses its own size. The paper's Figure 3 uses M for m and n_train for n.
 
-Generates and serializes ViLBERT multimodal embeddings for all image-caption pairs. Output is saved to `src/embeddings/`.
+| Split budget | Flickr-Expert train | Validation | VICR train | Validation |
+|---|---:|---:|---:|---:|
+| N = 0.5 | 1,846 | 405 | 5,088 | 1,155 |
+| **N = 1** | **3,693** | **810** | **10,175** | **2,310** |
+| N = 5 | 18,465 | 4,050 | 50,875 | 11,550 |
+| RQ2 matched comparison count | 4,723 | 989 | 5,066 | 1,073 |
 
-### RQ1: Regression vs. Comparative Learning
-```bash
-python src/regression.py
-python src/compare.py
-```
+RQ1 compares items with different images and unequal rounded ratings. The sampler rejects duplicates, including reversed pairs. Each comparison uses two items. At m = n, items occur twice on average, and some items are unused. [Reconstructed coverage](results/rq1/coverage-at-one.csv) gives the counts for seeds 0–9. Rounding uses the nearest even integer at exact half steps.
 
-Results (Pearson rho, Spearman r_s, Kendall tau_c) are saved to `results/baseline.csv` and `results/compare.csv`.
+The six [controlled result files](results/extensions/controlled/) contain 880 runs across all settings. Figure 3 uses the 14 ViLBERT budgets with N from 0.1 through 1.0 by tenths, then 2, 3, 4 and 5. CLIP ViT-B/32 is the additional regression baseline in Table 2. The archived extra CLIP settings are excluded from the ViLBERT sweep.
 
-### RQ2: Same-Image Caption Preference
-```bash
-python src/compare_same_image.py
-```
+## RQ2 · Matched same-image comparisons
 
-Evaluates which caption better describes a given image. Results are saved to `results/compare_same_image.csv`.
+Within each split, enumerate every unordered same-image pair with unequal rounded ratings. Match the different-image training and validation counts separately to those totals. The regression baseline uses direct ratings. The four ranking models vary the type of pair and the loss. Each scorer sees the same 1,488 held-out comparisons on Flickr-Expert or 1,701 on VICR.
 
-### RQ3: Human Evaluation
+| Training | Objective | Flickr-Expert accuracy | VICR accuracy |
+|---|---|---:|---:|
+| Individual ratings | Regression | 0.8296 ± 0.0114 | 0.8377 ± 0.0062 |
+| Different images | Hinge | 0.8440 ± 0.0084 | 0.8330 ± 0.0077 |
+| Different images | Bradley–Terry | 0.8421 ± 0.0087 | 0.8375 ± 0.0073 |
+| Same image | Hinge | 0.8385 ± 0.0102 | 0.8387 ± 0.0063 |
+| Same image | Bradley–Terry | 0.8446 ± 0.0053 | 0.8393 ± 0.0088 |
 
+These are means and sample standard deviations over ten seeds. Run `python src/compare_same_image.py` to regenerate the matched comparison from 60 archived scores and [40 additional fits](results/rq2/fits/). None of the 20 paired comparisons passes 0.05 after one Holm adjustment across both datasets. The smallest adjusted p is 0.0543.
 
-Raw annotation data from Qualtrics is in `results/Qualtrics_HumanEval_Results_Timing_vFinal.csv` and `results/image-caption_GT_VS_Human_Rating.xlsx`. To compute agreement metrics:
-```bash
-python code/task1_agreement_metrics.py
-python code/comparative_interrater_agreement.py
-python code/compute_averages.py
-```
----
-## Results
+## RQ3 · Human evaluation
 
-### RQ1: Regression vs. Comparative Learning
+| Task | Mean time per question | Mean observed agreement | Mean Cohen’s κ |
+|---|---:|---:|---:|
+| Direct ratings converted to preferences | 10.16 s | 0.85 | 0.69 |
+| Different-image choices | 9.60 s | 0.95 | 0.85 |
+| Same-image choices | 9.52 s | 0.90 | 0.78 |
 
-| Model | rho | r_s | tau_c |
-|-------|-----|-----|-------|
-| Narins et al. (2024) | -- | -- | 0.758 +/- 0.03 |
-| Regression (ours) | 0.908 +/- 0.001 | 0.887 +/- 0.001 | 0.811 +/- 0.001 |
-| Comparative (ours) | 0.874 +/- 0.008 | 0.880 +/- 0.002 | 0.800 +/- 0.002 |
+The public study results contain question counts and summary statistics. Individual responses, identifiers, locations, and timing histories are excluded. The workbook and survey export differ on two of 240 answers. Appendix D reports sensitivity to the source. Agreement comparisons share raters and are exploratory.
 
-### RQ2: Same-Image Caption Comparison (Accuracy)
+## Data and model inputs
 
-| Model | Accuracy |
-|-------|----------|
-| Regression | 0.857 +/- 0.004 |
-| Comparative | 0.846 +/- 0.009 |
-| Same Image | 0.848 +/- 0.004 |
+Flickr-Expert uses a 1–4 scale. VICR uses 1–5. We round each item's mean rating for both regression and derived comparisons. All captions of a given image stay in one split. The datasets share all 5,664 Flickr-Expert items used here, with identical split assignments, including 200 common test images. We train the datasets separately.
 
-### RQ3: Human Inter-Rater Agreement
+The full repository retains the original fixed ViLBERT embeddings. To check them, run `python scripts/check_features.py src/embeddings`. All default checks also work from a compact review copy without these large files. Use source data under the permissions of their providers.
 
-| Task | p_o | kappa |
-|------|-----|-------|
-| Direct Rating | 0.85 | 0.69 |
-| Pairwise (different images) | 0.95 | 0.85 |
-| Same-Image Comparison | 0.90 | 0.78 |
+### Regression
 
----
+![The network predicts a rounded rating from one image and caption.](docs/regression_framework.png)
 
+### Comparative learning
 
-*Supported by NSF Grant No. 2245796.*
+![A shared scorer compares two items using the difference between their scores.](docs/comparative_framework.png)
