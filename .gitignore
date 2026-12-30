@@ -213,3 +213,20 @@ cython_debug/
 marimo/_static/
 marimo/_lsp/
 __marimo__/
+
+# Keep participant-level study files and survey exports outside version control.
+private/
+restricted/
+*.xlsx
+*.xls
+*.sav
+*.qsf
+*Qualtrics*
+*qualtrics*
+data/*[Rr]ating*.csv
+data/*[Rr]ater*.csv
+results/human_subject/
+results/*[Hh]uman*
+results/*[Ss]urvey*
+verified-results/
+new-runs/
