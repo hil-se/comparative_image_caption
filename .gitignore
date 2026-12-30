@@ -230,3 +230,4 @@ results/*[Hh]uman*
 results/*[Ss]urvey*
 verified-results/
 new-runs/
+artifacts/

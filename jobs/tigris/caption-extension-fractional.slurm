@@ -9,15 +9,13 @@
 #SBATCH --cpus-per-task=2
 #SBATCH --mem=16G
 #SBATCH --time=04:00:00
-#SBATCH --mail-user=slack:@xx4455
-#SBATCH --mail-type=FAIL,END
-#SBATCH --output=/scratch/xx4455/paper-projects/logs/caption-frac-n-%A_%a.out
-#SBATCH --error=/scratch/xx4455/paper-projects/logs/caption-frac-n-%A_%a.err
+#SBATCH --output=caption-frac-n-%A_%a.out
+#SBATCH --error=caption-frac-n-%A_%a.err
 
 set -euo pipefail
 
 spack env activate default-ml-x86_64-25050601
-artifact_root=/scratch/xx4455/paper-projects/artifacts/comparative_image_caption
+artifact_root="${CAPTION_ARTIFACT_ROOT:-${SLURM_SUBMIT_DIR}/artifacts}"
 
 case "${SLURM_ARRAY_TASK_ID}" in
     0)

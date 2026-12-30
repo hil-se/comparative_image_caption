@@ -6,14 +6,12 @@
 #SBATCH --cpus-per-task=4
 #SBATCH --mem=16G
 #SBATCH --time=01:30:00
-#SBATCH --mail-user=slack:@xx4455
-#SBATCH --mail-type=ALL
-#SBATCH --output=/home/xx4455/paper-projects/logs/caption-prepare-coco-val2014-%j.out
-#SBATCH --error=/home/xx4455/paper-projects/logs/caption-prepare-coco-val2014-%j.err
+#SBATCH --output=caption-prepare-coco-val2014-%j.out
+#SBATCH --error=caption-prepare-coco-val2014-%j.err
 
 set -euo pipefail
 
-artifact_root=/home/xx4455/paper-projects/artifacts/comparative_image_caption
+artifact_root="${CAPTION_ARTIFACT_ROOT:-${SLURM_SUBMIT_DIR}/artifacts}"
 archive_dir="${artifact_root}/source_archives"
 dataset_dir="${artifact_root}/datasets/coco2014"
 archive_path="${archive_dir}/val2014.zip"

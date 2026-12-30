@@ -1,0 +1,7 @@
+dataset,split,items,ratings,images,multiple,with_comparison,possible_same,ties,eligible_same
+FlickrExpert,train,3693,11079,650,646,579,9566,4843,4723
+FlickrExpert,val,810,2430,150,150,136,1961,972,989
+FlickrExpert,test,1161,3483,200,199,169,3078,1590,1488
+VICR,train,10175,44349,6488,1290,890,10210,5144,5066
+VICR,val,2310,10083,1502,298,205,2109,1036,1073
+VICR,test,3161,13785,2000,399,285,3278,1577,1701

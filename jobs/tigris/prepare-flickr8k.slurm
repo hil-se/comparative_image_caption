@@ -6,14 +6,12 @@
 #SBATCH --cpus-per-task=2
 #SBATCH --mem=8G
 #SBATCH --time=01:00:00
-#SBATCH --mail-user=slack:@xx4455
-#SBATCH --mail-type=ALL
-#SBATCH --output=/home/xx4455/paper-projects/logs/caption-prepare-flickr8k-%j.out
-#SBATCH --error=/home/xx4455/paper-projects/logs/caption-prepare-flickr8k-%j.err
+#SBATCH --output=caption-prepare-flickr8k-%j.out
+#SBATCH --error=caption-prepare-flickr8k-%j.err
 
 set -euo pipefail
 
-artifact_root=/home/xx4455/paper-projects/artifacts/comparative_image_caption
+artifact_root="${CAPTION_ARTIFACT_ROOT:-${SLURM_SUBMIT_DIR}/artifacts}"
 archive_dir="${artifact_root}/source_archives"
 dataset_dir="${artifact_root}/datasets/flickr8k"
 archive_path="${archive_dir}/flickr8k.zip"

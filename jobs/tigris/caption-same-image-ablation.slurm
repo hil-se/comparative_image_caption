@@ -7,10 +7,8 @@
 #SBATCH --cpus-per-task=4
 #SBATCH --mem=32G
 #SBATCH --time=00:30:00
-#SBATCH --mail-user=slack:@xx4455
-#SBATCH --mail-type=ALL
-#SBATCH --output=/home/xx4455/paper-projects/logs/caption-same-image-ablation-%j.out
-#SBATCH --error=/home/xx4455/paper-projects/logs/caption-same-image-ablation-%j.err
+#SBATCH --output=caption-same-image-ablation-%j.out
+#SBATCH --error=caption-same-image-ablation-%j.err
 
 set -euo pipefail
 

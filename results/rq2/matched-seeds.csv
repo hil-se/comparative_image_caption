@@ -1,0 +1,101 @@
+dataset,model,seed,train_pairs,val_pairs,correct,test_pairs,accuracy,source
+Flickr-Expert,regression,0,0,0,1256,1488,0.8440860215053764,archived
+Flickr-Expert,regression,1,0,0,1231,1488,0.8272849462365591,archived
+Flickr-Expert,regression,2,0,0,1234,1488,0.8293010752688172,archived
+Flickr-Expert,regression,3,0,0,1224,1488,0.8225806451612904,archived
+Flickr-Expert,regression,4,0,0,1235,1488,0.8299731182795699,archived
+Flickr-Expert,regression,5,0,0,1200,1488,0.8064516129032258,archived
+Flickr-Expert,regression,6,0,0,1250,1488,0.8400537634408602,archived
+Flickr-Expert,regression,7,0,0,1227,1488,0.8245967741935484,archived
+Flickr-Expert,regression,8,0,0,1257,1488,0.844758064516129,archived
+Flickr-Expert,regression,9,0,0,1230,1488,0.8266129032258065,archived
+Flickr-Expert,same_hinge,0,4723,989,1244,1488,0.8360215053763441,archived
+Flickr-Expert,same_bt,0,4723,989,1261,1488,0.8474462365591398,archived
+Flickr-Expert,same_hinge,1,4723,989,1221,1488,0.8205645161290323,archived
+Flickr-Expert,same_bt,1,4723,989,1252,1488,0.8413978494623656,archived
+Flickr-Expert,same_hinge,2,4723,989,1260,1488,0.8467741935483871,archived
+Flickr-Expert,same_bt,2,4723,989,1254,1488,0.842741935483871,archived
+Flickr-Expert,same_hinge,3,4723,989,1232,1488,0.8279569892473119,archived
+Flickr-Expert,same_bt,3,4723,989,1253,1488,0.8420698924731183,archived
+Flickr-Expert,same_hinge,4,4723,989,1239,1488,0.8326612903225806,archived
+Flickr-Expert,same_bt,4,4723,989,1242,1488,0.8346774193548387,archived
+Flickr-Expert,same_hinge,5,4723,989,1248,1488,0.8387096774193549,archived
+Flickr-Expert,same_bt,5,4723,989,1263,1488,0.8487903225806451,archived
+Flickr-Expert,same_hinge,6,4723,989,1274,1488,0.8561827956989247,archived
+Flickr-Expert,same_bt,6,4723,989,1264,1488,0.8494623655913979,archived
+Flickr-Expert,same_hinge,7,4723,989,1257,1488,0.844758064516129,archived
+Flickr-Expert,same_bt,7,4723,989,1269,1488,0.8528225806451613,archived
+Flickr-Expert,same_hinge,8,4723,989,1245,1488,0.8366935483870968,archived
+Flickr-Expert,same_bt,8,4723,989,1259,1488,0.8461021505376344,archived
+Flickr-Expert,same_hinge,9,4723,989,1257,1488,0.844758064516129,archived
+Flickr-Expert,same_bt,9,4723,989,1251,1488,0.8407258064516129,archived
+Flickr-Expert,different_hinge,0,4723,989,1252,1488,0.8413978494623656,matched rerun
+Flickr-Expert,different_bt,0,4723,989,1233,1488,0.8286290322580645,matched rerun
+Flickr-Expert,different_hinge,1,4723,989,1256,1488,0.8440860215053764,matched rerun
+Flickr-Expert,different_bt,1,4723,989,1264,1488,0.8494623655913979,matched rerun
+Flickr-Expert,different_hinge,2,4723,989,1260,1488,0.8467741935483871,matched rerun
+Flickr-Expert,different_bt,2,4723,989,1238,1488,0.831989247311828,matched rerun
+Flickr-Expert,different_hinge,3,4723,989,1245,1488,0.8366935483870968,matched rerun
+Flickr-Expert,different_bt,3,4723,989,1253,1488,0.8420698924731183,matched rerun
+Flickr-Expert,different_hinge,4,4723,989,1273,1488,0.855510752688172,matched rerun
+Flickr-Expert,different_bt,4,4723,989,1261,1488,0.8474462365591398,matched rerun
+Flickr-Expert,different_hinge,5,4723,989,1238,1488,0.831989247311828,matched rerun
+Flickr-Expert,different_bt,5,4723,989,1243,1488,0.8353494623655914,matched rerun
+Flickr-Expert,different_hinge,6,4723,989,1276,1488,0.8575268817204301,matched rerun
+Flickr-Expert,different_bt,6,4723,989,1259,1488,0.8461021505376344,matched rerun
+Flickr-Expert,different_hinge,7,4723,989,1248,1488,0.8387096774193549,matched rerun
+Flickr-Expert,different_bt,7,4723,989,1264,1488,0.8494623655913979,matched rerun
+Flickr-Expert,different_hinge,8,4723,989,1246,1488,0.8373655913978495,matched rerun
+Flickr-Expert,different_bt,8,4723,989,1244,1488,0.8360215053763441,matched rerun
+Flickr-Expert,different_hinge,9,4723,989,1265,1488,0.8501344086021505,matched rerun
+Flickr-Expert,different_bt,9,4723,989,1272,1488,0.8548387096774194,matched rerun
+VICR,regression,0,0,0,1417,1701,0.8330393885949442,archived
+VICR,regression,1,0,0,1411,1701,0.829512051734274,archived
+VICR,regression,2,0,0,1418,1701,0.8336272780717225,archived
+VICR,regression,3,0,0,1439,1701,0.8459729570840682,archived
+VICR,regression,4,0,0,1440,1701,0.8465608465608465,archived
+VICR,regression,5,0,0,1427,1701,0.8389182833627278,archived
+VICR,regression,6,0,0,1425,1701,0.8377425044091711,archived
+VICR,regression,7,0,0,1429,1701,0.8400940623162846,archived
+VICR,regression,8,0,0,1432,1701,0.8418577307466196,archived
+VICR,regression,9,0,0,1411,1701,0.829512051734274,archived
+VICR,same_hinge,0,5066,1073,1427,1701,0.8389182833627278,archived
+VICR,same_bt,0,5066,1073,1399,1701,0.8224573780129336,archived
+VICR,same_hinge,1,5066,1073,1436,1701,0.8442092886537331,archived
+VICR,same_bt,1,5066,1073,1437,1701,0.8447971781305115,archived
+VICR,same_hinge,2,5066,1073,1423,1701,0.8365667254556144,archived
+VICR,same_bt,2,5066,1073,1412,1701,0.8300999412110524,archived
+VICR,same_hinge,3,5066,1073,1425,1701,0.8377425044091711,archived
+VICR,same_bt,3,5066,1073,1439,1701,0.8459729570840682,archived
+VICR,same_hinge,4,5066,1073,1415,1701,0.8318636096413874,archived
+VICR,same_bt,4,5066,1073,1430,1701,0.8406819517930629,archived
+VICR,same_hinge,5,5066,1073,1424,1701,0.8371546149323927,archived
+VICR,same_bt,5,5066,1073,1440,1701,0.8465608465608465,archived
+VICR,same_hinge,6,5066,1073,1410,1701,0.8289241622574955,archived
+VICR,same_bt,6,5066,1073,1425,1701,0.8377425044091711,archived
+VICR,same_hinge,7,5066,1073,1439,1701,0.8459729570840682,archived
+VICR,same_bt,7,5066,1073,1437,1701,0.8447971781305115,archived
+VICR,same_hinge,8,5066,1073,1422,1701,0.8359788359788359,archived
+VICR,same_bt,8,5066,1073,1413,1701,0.8306878306878307,archived
+VICR,same_hinge,9,5066,1073,1445,1701,0.8495002939447384,archived
+VICR,same_bt,9,5066,1073,1444,1701,0.84891240446796,archived
+VICR,different_hinge,0,5066,1073,1415,1701,0.8318636096413874,matched rerun
+VICR,different_bt,0,5066,1073,1403,1701,0.824808935920047,matched rerun
+VICR,different_hinge,1,5066,1073,1406,1701,0.8265726043503822,matched rerun
+VICR,different_bt,1,5066,1073,1434,1701,0.8430335097001763,matched rerun
+VICR,different_hinge,2,5066,1073,1410,1701,0.8289241622574955,matched rerun
+VICR,different_bt,2,5066,1073,1417,1701,0.8330393885949442,matched rerun
+VICR,different_hinge,3,5066,1073,1421,1701,0.8353909465020576,matched rerun
+VICR,different_bt,3,5066,1073,1431,1701,0.8412698412698413,matched rerun
+VICR,different_hinge,4,5066,1073,1421,1701,0.8353909465020576,matched rerun
+VICR,different_bt,4,5066,1073,1440,1701,0.8465608465608465,matched rerun
+VICR,different_hinge,5,5066,1073,1442,1701,0.8477366255144033,matched rerun
+VICR,different_bt,5,5066,1073,1441,1701,0.847148736037625,matched rerun
+VICR,different_hinge,6,5066,1073,1395,1701,0.8201058201058201,matched rerun
+VICR,different_bt,6,5066,1073,1413,1701,0.8306878306878307,matched rerun
+VICR,different_hinge,7,5066,1073,1415,1701,0.8318636096413874,matched rerun
+VICR,different_bt,7,5066,1073,1419,1701,0.8342151675485009,matched rerun
+VICR,different_hinge,8,5066,1073,1414,1701,0.831275720164609,matched rerun
+VICR,different_bt,8,5066,1073,1419,1701,0.8342151675485009,matched rerun
+VICR,different_hinge,9,5066,1073,1431,1701,0.8412698412698413,matched rerun
+VICR,different_bt,9,5066,1073,1429,1701,0.8400940623162846,matched rerun

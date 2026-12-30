@@ -1,7 +1,7 @@
 """Run controlled image-caption regression, hinge, and Bradley-Terry models.
 
-Unlike the released entrypoints, this runner preserves the official dataset
-partitions, fits feature scaling on training data only, uses matched seeds and
+This runner preserves the official dataset partitions, fits feature scaling
+on training data only, uses matched seeds and
 pair samples across comparative objectives, and reports both correlation and
 pairwise-accuracy metrics.
 """
@@ -11,9 +11,6 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
-import os
-import platform
-import subprocess
 from collections import defaultdict
 from dataclasses import dataclass
 from pathlib import Path
@@ -121,18 +118,14 @@ def load_splits(
     for left, right in (("train", "val"), ("train", "test"), ("val", "test")):
         overlap = image_sets[left].intersection(image_sets[right])
         if overlap:
-            raise ValueError(
-                f"{dataset} {left}/{right} image leakage: {len(overlap)}"
-            )
+            raise ValueError(f"{dataset} {left}/{right} image leakage: {len(overlap)}")
 
     train_mean = raw["train"].features.mean(axis=0)
     train_scale = raw["train"].features.std(axis=0)
     train_scale[train_scale == 0] = 1.0
     scaled = {
         name: SplitData(
-            features=((split.features - train_mean) / train_scale).astype(
-                np.float32
-            ),
+            features=((split.features - train_mean) / train_scale).astype(np.float32),
             ratings=split.ratings,
             images=split.images,
         )
@@ -149,9 +142,21 @@ def _empty_pairs(feature_dim: int) -> PairData:
     )
 
 
-def generate_general_pairs(
-    split: SplitData, pair_count: int, seed: int
-) -> PairData:
+def comparison_count(n: int, multiplier: float) -> int:
+    """Compute m for one RQ1 split, independently of every other split.
+
+    n counts image-caption records, including multiple captions of an image.
+    At N=1, m=n. Each selected comparison has two endpoints and coverage varies.
+    RQ2 uses the number of eligible within-image comparisons instead.
+    """
+    if n < 1 or not np.isfinite(multiplier) or multiplier <= 0:
+        raise ValueError(
+            "A nonempty split and a positive finite multiplier are required"
+        )
+    return max(1, round(multiplier * n))
+
+
+def generate_general_pairs(split: SplitData, pair_count: int, seed: int) -> PairData:
     """Sample unique unordered, non-tied pairs with deterministic orientation."""
 
     if pair_count < 1:
@@ -282,9 +287,7 @@ def build_pairwise_model(
         def rank_loss(self, logits, labels):
             labels = tf.cast(labels, tf.float32)
             if objective == "hinge":
-                return tf.reduce_mean(
-                    tf.maximum(0.0, margin - labels * logits)
-                )
+                return tf.reduce_mean(tf.maximum(0.0, margin - labels * logits))
             return tf.reduce_mean(tf.nn.softplus(-labels * logits))
 
         def train_step(self, data):
@@ -309,18 +312,14 @@ def build_pairwise_model(
     return model
 
 
-def pair_dataset(
-    pairs: PairData, batch_size: int, seed: int, shuffle: bool
-):
+def pair_dataset(pairs: PairData, batch_size: int, seed: int, shuffle: bool):
     import tensorflow as tf
 
     dataset = tf.data.Dataset.from_tensor_slices(
         {"A": pairs.first, "B": pairs.second, "Label": pairs.labels}
     )
     if shuffle:
-        dataset = dataset.shuffle(
-            len(pairs), seed=seed, reshuffle_each_iteration=True
-        )
+        dataset = dataset.shuffle(len(pairs), seed=seed, reshuffle_each_iteration=True)
     return dataset.batch(batch_size).prefetch(tf.data.AUTOTUNE)
 
 
@@ -361,7 +360,9 @@ def accuracy_from_scores(model, pairs: PairData, batch_size: int) -> float:
     if len(pairs) == 0:
         return float("nan")
     first_scores = model.predict(pairs.first, batch_size=batch_size, verbose=0).ravel()
-    second_scores = model.predict(pairs.second, batch_size=batch_size, verbose=0).ravel()
+    second_scores = model.predict(
+        pairs.second, batch_size=batch_size, verbose=0
+    ).ravel()
     predictions = np.where(first_scores - second_scores > 0, 1, -1)
     return float(np.mean(predictions == pairs.labels))
 
@@ -386,9 +387,7 @@ def run_regression(
     for run_index, seed in enumerate(seeds, start=1):
         tf.keras.backend.clear_session()
         tf.keras.utils.set_random_seed(seed)
-        model = build_regression_model(
-            splits["train"].features.shape[1], learning_rate
-        )
+        model = build_regression_model(splits["train"].features.shape[1], learning_rate)
         history = model.fit(
             splits["train"].features,
             splits["train"].ratings,
@@ -448,10 +447,12 @@ def run_pairwise(
     rows: list[dict[str, object]] = []
     input_dim = splits["train"].features.shape[1]
     pairwise_objectives = [name for name in objectives if name != "regression"]
+    if not pairwise_objectives:
+        return rows
     for n_value in n_values:
         for run_index, seed in enumerate(seeds, start=1):
-            train_pair_count = max(1, round(n_value * len(splits["train"])))
-            val_pair_count = max(1, round(n_value * len(splits["val"])))
+            train_pair_count = comparison_count(len(splits["train"]), n_value)
+            val_pair_count = comparison_count(len(splits["val"]), n_value)
             train_pairs = generate_general_pairs(
                 splits["train"], train_pair_count, seed
             )
@@ -518,9 +519,7 @@ def run_pairwise(
             tf.keras.utils.set_random_seed(seed)
             model = build_pairwise_model(input_dim, objective, learning_rate, margin)
             history = model.fit(
-                pair_dataset(
-                    same_image_train, batch_size, seed, shuffle=True
-                ),
+                pair_dataset(same_image_train, batch_size, seed, shuffle=True),
                 validation_data=pair_dataset(
                     same_image_val, batch_size, seed, shuffle=False
                 ),
@@ -565,13 +564,15 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--embedding-tag", required=True)
     parser.add_argument("--embeddings-dir", type=Path, default=DEFAULT_EMBEDDINGS_DIR)
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--rating-mode", choices=("rounded_mean", "mean"), default="rounded_mean")
+    parser.add_argument(
+        "--rating-mode", choices=("rounded_mean", "mean"), default="rounded_mean"
+    )
     parser.add_argument("--objectives", default=",".join(OBJECTIVES))
     parser.add_argument(
         "--n-values",
         type=_parse_float_list,
         default=(1.0, 2.0, 3.0, 4.0, 5.0),
-        help="normalized pair budgets; each N uses round(N * split size) pairs",
+        help="normalized budgets, each N uses max(1, round(N * split size)) pairs",
     )
     parser.add_argument("--seeds", type=_parse_int_list, default=tuple(range(10)))
     parser.add_argument("--epochs", type=int, default=500)
@@ -680,21 +681,12 @@ def main() -> None:
         "run",
         "seed",
     ]
-    results = results[leading_columns + [
-        column for column in results.columns if column not in leading_columns
-    ]]
+    results = results[
+        leading_columns
+        + [column for column in results.columns if column not in leading_columns]
+    ]
     results.to_csv(args.output, index=False)
 
-    try:
-        commit = subprocess.run(
-            ["git", "rev-parse", "HEAD"],
-            cwd=REPOSITORY_DIR,
-            check=True,
-            capture_output=True,
-            text=True,
-        ).stdout.strip()
-    except Exception:
-        commit = None
     metadata = {
         "dataset": dataset,
         "representation": args.representation,
@@ -711,12 +703,7 @@ def main() -> None:
         "include_same_image_models": not args.skip_same_image_models,
         "source_sha256": source_hashes,
         "result_sha256": _sha256_file(args.output),
-        "repository_commit": commit,
-        "hostname": platform.node(),
-        "platform": platform.platform(),
         "tensorflow_version": tf.__version__,
-        "visible_gpus": [device.name for device in tf.config.list_physical_devices("GPU")],
-        "slurm_job_id": os.environ.get("SLURM_JOB_ID"),
     }
     metadata_path = args.output.with_suffix(".metadata.json")
     metadata_path.write_text(

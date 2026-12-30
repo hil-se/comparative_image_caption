@@ -7,15 +7,13 @@
 #SBATCH --cpus-per-task=4
 #SBATCH --mem=32G
 #SBATCH --time=00:30:00
-#SBATCH --mail-user=slack:@xx4455
-#SBATCH --mail-type=ALL
-#SBATCH --output=/home/xx4455/paper-projects/logs/caption-extension-smoke-%j.out
-#SBATCH --error=/home/xx4455/paper-projects/logs/caption-extension-smoke-%j.err
+#SBATCH --output=caption-extension-smoke-%j.out
+#SBATCH --error=caption-extension-smoke-%j.err
 
 set -euo pipefail
 
 spack env activate default-ml-aarch64-25050701
-artifact_root=/home/xx4455/paper-projects/artifacts/comparative_image_caption
+artifact_root="${CAPTION_ARTIFACT_ROOT:-${SLURM_SUBMIT_DIR}/artifacts}"
 
 cd "${SLURM_SUBMIT_DIR}"
 python src/run_extension_experiments.py \

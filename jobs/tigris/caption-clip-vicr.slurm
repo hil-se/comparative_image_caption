@@ -7,15 +7,13 @@
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=48G
 #SBATCH --time=02:00:00
-#SBATCH --mail-user=slack:@xx4455
-#SBATCH --mail-type=ALL
-#SBATCH --output=/home/xx4455/paper-projects/logs/caption-clip-vicr-%j.out
-#SBATCH --error=/home/xx4455/paper-projects/logs/caption-clip-vicr-%j.err
+#SBATCH --output=caption-clip-vicr-%j.out
+#SBATCH --error=caption-clip-vicr-%j.err
 
 set -euo pipefail
 
 spack env activate default-ml-aarch64-25050701
-artifact_root=/home/xx4455/paper-projects/artifacts/comparative_image_caption
+artifact_root="${CAPTION_ARTIFACT_ROOT:-${SLURM_SUBMIT_DIR}/artifacts}"
 export HF_HOME="${artifact_root}/huggingface"
 
 cd "${SLURM_SUBMIT_DIR}"
