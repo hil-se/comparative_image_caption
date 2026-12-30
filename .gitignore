@@ -231,3 +231,4 @@ verified-results/
 new-runs/
 artifacts/
 .DS_Store
+.venv-training/

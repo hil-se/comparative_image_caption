@@ -13,7 +13,7 @@ python -m pip install -r requirements.txt
 python verify.py --out verified-results
 ```
 
-The last command checks file integrity, restores the split counts and sampled comparisons, and writes fresh summaries under `verified-results/`. It does not train models. For optional training, see [Training and provenance](docs/extension_experiments.md). See [Detailed results](docs/extension_results.md) for the numerical checks and limitations.
+The last command checks file integrity, restores the split counts and sampled comparisons, and writes fresh summaries under `verified-results/`. It does not train models. For a one-epoch training check and the full protocol, see [Training and provenance](docs/extension_experiments.md). See [Detailed results](docs/extension_results.md) for the numerical checks and limitations.
 
 | Paper | Results | Reproduction |
 |---|---|---|

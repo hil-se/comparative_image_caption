@@ -27,11 +27,34 @@ python scripts/private_study.py /path/to/controlled-study /path/to/private-check
 
 ## Optional model training
 
-All reported runs use seeds 0–9, batch size 256, an initial learning rate of 0.001, up to 500 epochs, early stopping with patience 15 and a hinge margin of 1. The validation sampler adds 1,000,000 to the training seed. The full sweep uses both commands below for each dataset. The first includes the same-image models. The second adds the fractional budgets.
+Use a separate Python 3.12 environment with the [tested training packages](../requirements-training.txt). The archived runs used TensorFlow 2.16.1. The 40 matched fits record NumPy 1.24.3. The local check below uses NumPy 1.26.4 and Keras 3.3.3. These versions provide a working setup for Python 3.12. The archive does not record the original Keras version, so refitted scores can vary.
 
-For a single RQ1 condition, run `python src/compare.py` for both ranking objectives at N = 1 or `python src/regression.py` for direct regression. These scripts default to VICR. To switch datasets, add `--dataset flickr_expert --output new-runs/flickr.csv`. Use a distinct output path for each command.
+```sh
+python3.12 -m venv .venv-training
+. .venv-training/bin/activate
+python -m pip install -r requirements-training.txt
+python scripts/check_features.py src/embeddings
+```
 
-Use a separate training environment compatible with TensorFlow 2.16.1 and its NumPy requirements. The audit environment above is for computations on archived data. Supply authorized embeddings under `src/embeddings` or adjust the input directory. Keep new results separate from archived inputs.
+### Quick training check
+
+Run one epoch for seed 0 with the six ViLBERT feature files under `src/embeddings`. The comparison script fits hinge and Bradley–Terry at N = 1. The regression script fits direct ratings. Both default to VICR. New files go in `new-runs/`. Use fresh paths for subsequent runs.
+
+```sh
+for dataset in flickr_expert vicr
+do
+  python src/compare.py --dataset "$dataset" --seeds 0 --epochs 1 \
+    --output "new-runs/$dataset-compare.csv"
+  python src/regression.py --dataset "$dataset" --seeds 0 --epochs 1 \
+    --output "new-runs/$dataset-regression.csv"
+done
+```
+
+The columns `train_examples` and `train_pairs` in the comparison output should both be 3,693 on Flickr-Expert and 10,175 on VICR. The `val_pairs` counts should be 810 and 2,310. Regression uses no training pairs. These short runs test the implementation. Use the archived results or the full protocol for the tables.
+
+### Full ViLBERT sweep
+
+The reported runs use seeds 0–9, batch size 256, an initial learning rate of 0.001, up to 500 epochs, early stopping with patience 15 and a hinge margin of 1. The validation sampler adds 1,000,000 to the training seed. The first command below includes the same-image models. The second adds the fractional budgets.
 
 ```sh
 for dataset in flickr_expert vicr
@@ -48,7 +71,11 @@ do
 done
 ```
 
+### CLIP regression
+
 For a CLIP regression run, supply the matching CLIP features using `--embeddings-dir`, `--representation clip-vit-b32`, `--embedding-tag openai-clip-vit-base-patch32`, `--objectives regression` and `--skip-same-image-models`. The optional feature extractor `src/clip_embeddings.py` requires a compatible PyTorch and Transformers environment and access to the original images and model. It may download inputs when run. See its help for local roots and cache options.
+
+### Matched RQ2 fits
 
 To refit the 40 additional different-image models with the original matching procedure, use the recorded TensorFlow version, a compatible GPU and matching ViLBERT input hashes. Each invocation fits both ranking losses.
 
