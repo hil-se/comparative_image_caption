@@ -1,0 +1,6 @@
+# Tested with Python 3.12 for local ViLBERT training.
+tensorflow==2.16.1
+keras==3.3.3
+numpy==1.26.4
+pandas==2.3.3
+scipy==1.15.3

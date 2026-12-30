@@ -231,3 +231,4 @@ results/*[Ss]urvey*
 verified-results/
 new-runs/
 artifacts/
+.venv-training/
