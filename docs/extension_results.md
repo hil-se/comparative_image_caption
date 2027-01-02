@@ -2,7 +2,7 @@
 
 The paper evaluates a common prediction head on fixed features. We fit standardization on training items alone. Hinge and Bradley–Terry use identical pairs for each seed. Validation uses seed s + 1,000,000 when training uses s. Tied rounded ratings are discarded. A tied model score selects the second item.
 
-## Table 2 · Test correlations
+## Tables 2–4 · Test correlations and statistical comparisons
 
 Each entry is the mean ± sample standard deviation across ten runs. Ranking rows use N = 1, so the number of training comparisons equals the number of training items.
 
@@ -19,17 +19,17 @@ Each entry is the mean ± sample standard deviation across ten runs. Ranking row
 
 The 12 Welch comparisons favor regression on Pearson for both datasets and on both rank metrics for VICR. Pairing regression and ranking by seed gives the same decisions. The six signed-rank comparisons of objectives do not reach significance after correction. Each test family has its own Holm correction. See [all contrasts](../results/rq1/tests.csv).
 
-## Figure 3 · Pair budgets
+## Figure 3 and Table 12 · Pair budgets
 
 On Flickr-Expert both mean rank correlations first exceed the regression means at N = 0.7 for Bradley–Terry and N = 0.8 for hinge. On VICR only Bradley–Terry crosses both at N = 4, falling back below at N = 5. Crossings describe the observed grid and do not establish equivalence or a minimum budget. [Sweep summaries](../results/rq1/sweep.csv) reproduce the first crossings and the fraction of gain by N = 0.5.
 
-## Tables 3 and 11 · Fixed same-image test pairs
+## Tables 5–6 · Fixed same-image test pairs
 
 Of the possible within-image training pairs, removing tied rounded ratings leaves 9,566 − 4,843 = 4,723 on Flickr-Expert and 10,210 − 5,144 = 5,066 on VICR. The four ranking conditions match these counts and the independent validation counts. The [split audit](../results/rq2/split-audit.csv) checks overlap by ID and image filename.
 
 The recomputation checks each saved pair array and its hash, recomputes accuracy for the 40 new fits from test predictions, and combines them with 60 archived runs. The [paired tests](../results/rq2/holm-tests.csv) compare ten runs per model on the same test images. Their variation reflects random seeds on a fixed test set.
 
-## Tables 4–5 and 12–14 · Human judgments
+## Tables 7–9 and 13–14 · Human judgments
 
 Each of eight people answered ten questions per task. Task 1 compares the order of all 45 item pairs, dropping ties by either rater. This leaves 15–33 common strict comparisons per rater pair. Tasks 2 and 3 elicit binary choices directly. We average agreement and kappa over 28 rater pairs. The study key defines a separate reference comparison. For example, the second Task 1 stimulus has an original mean of 1.60 and a key of 1.
 
