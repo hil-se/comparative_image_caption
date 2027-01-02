@@ -17,10 +17,10 @@ The last command checks file integrity, restores the split counts and sampled co
 
 | Paper | Results | Reproduction |
 |---|---|---|
-| §4.1 and Appendix A | [Split counts](results/rq1/split-counts.csv) | [Manifest builder](src/build_split_manifests.py) and [feature checks](scripts/check_features.py) |
-| RQ1, Figure 3 and Tables 2, 8–10 | [Budgets](results/rq1/budgets.csv), [correlations](results/rq1/summaries.csv), [tests](results/rq1/tests.csv) | [Controlled training](src/run_extension_experiments.py) and [RQ1 checks](scripts/check_rq1.py) |
-| RQ2, Tables 3 and 11 | [Seed results](results/rq2/matched-seeds.csv), [accuracy](results/rq2/accuracy.csv), [20 comparisons](results/rq2/holm-tests.csv) | [Matched training](src/fit_matched.py) and [RQ2 checks](scripts/check_rq2.py) |
-| RQ3, Tables 4–5 and 12–14 | [Item counts](results/rq3/item-counts.csv), [agreement](results/rq3/agreement.csv), [time](results/rq3/time.csv), [tests](results/rq3/signed-rank.csv) | [Aggregate checks](scripts/check_rq3.py) |
+| §4.1 and Appendix A, Table 10 | [Split counts](results/rq1/split-counts.csv) | [Manifest builder](src/build_split_manifests.py) and [feature checks](scripts/check_features.py) |
+| RQ1, Figure 3, Tables 2–4 and 12 | [Budgets](results/rq1/budgets.csv), [correlations](results/rq1/summaries.csv), [tests](results/rq1/tests.csv) | [Controlled training](src/run_extension_experiments.py) and [RQ1 checks](scripts/check_rq1.py) |
+| RQ2, Tables 5–6 | [Seed results](results/rq2/matched-seeds.csv), [accuracy](results/rq2/accuracy.csv), [20 comparisons](results/rq2/holm-tests.csv) | [Matched training](src/fit_matched.py) and [RQ2 checks](scripts/check_rq2.py) |
+| RQ3, Tables 7–9 and 13–14 | [Item counts](results/rq3/item-counts.csv), [agreement](results/rq3/agreement.csv), [time](results/rq3/time.csv), [tests](results/rq3/signed-rank.csv) | [Aggregate checks](scripts/check_rq3.py) |
 
 ## RQ1 · When does m = n?
 
